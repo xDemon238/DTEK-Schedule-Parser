@@ -14,10 +14,12 @@ TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID")
 CITY = os.getenv("CITY")
 STREET = os.getenv("STREET")
 # Если указано несколько групп через запятую (например, GPV1.1,GPV1.2)
-GROUPS_TO_CHECK = [g.strip() for g in os.getenv("GROUPS_TO_CHECK", "").split(",")]
+GROUPS_TO_CHECK = [g.strip() for g in os.getenv("GROUPS_TO_CHECK", "").split(",") if g.strip()]
 
 if not TELEGRAM_TOKEN or not TELEGRAM_CHAT_ID:
     raise ValueError("ОШИБКА: TELEGRAM_TOKEN или TELEGRAM_CHAT_ID не найдены в файле .env!")
+if not CITY or not STREET or not GROUPS_TO_CHECK:
+    raise ValueError("ОШИБКА: CITY, STREET или GROUPS_TO_CHECK не найдены в файле .env!")
 
 
 def send_telegram_msg(text):
